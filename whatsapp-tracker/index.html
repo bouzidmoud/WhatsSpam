@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WhatsApp Activity Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <img src="assets/whatsapp-icon.svg" alt="WhatsApp icon" />
+      <span>Tracker</span>
+    </div>
+    <button class="primary" id="newContactBtn">New Contact</button>
+  </header>
+
+  <main>
+    <section class="contacts" aria-label="Tracked contacts">
+      <div class="section__header">
+        <h2>Tracked Contacts</h2>
+        <div class="filters">
+          <label class="filter">
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="all">All</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="lastSeen">Last seen</option>
+              <option value="name">Name</option>
+              <option value="status">Status</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ul id="contactList" class="contact-list"></ul>
+    </section>
+
+    <section class="activity" aria-label="Contact activity">
+      <div class="section__header">
+        <h2>Recent Activity</h2>
+        <button class="ghost" id="clearActivityBtn">Clear</button>
+      </div>
+      <ul id="activityLog" class="activity-log"></ul>
+    </section>
+  </main>
+
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__content">
+      <header class="modal__header">
+        <h2 id="modalTitle">Add Contact</h2>
+        <button id="closeModalBtn" class="icon-button" aria-label="Close modal">×</button>
+      </header>
+      <form id="contactForm" class="modal__body">
+        <label>
+          <span>Display name</span>
+          <input type="text" id="displayName" required placeholder="Jade Carter" />
+        </label>
+        <label>
+          <span>Phone number</span>
+          <input type="tel" id="phoneNumber" required placeholder="+44 7123 456789" />
+        </label>
+        <label>
+          <span>Color tag</span>
+          <input type="color" id="colorTag" value="#3f51b5" />
+        </label>
+        <footer class="modal__footer">
+          <button type="button" class="ghost" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="primary">Save contact</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <template id="contactTemplate">
+    <li class="contact">
+      <div class="contact__badge" data-color></div>
+      <div class="contact__info">
+        <span class="contact__name" data-name></span>
+        <span class="contact__number" data-number></span>
+      </div>
+      <div class="contact__details">
+        <span class="contact__status" data-status></span>
+        <span class="contact__seen" data-seen></span>
+      </div>
+      <button class="icon-button" data-track aria-label="Toggle tracking">▶</button>
+    </li>
+  </template>
+
+  <template id="activityTemplate">
+    <li class="activity__entry">
+      <span class="activity__time" data-time></span>
+      <span class="activity__badge" data-color></span>
+      <div class="activity__info">
+        <span class="activity__name" data-name></span>
+        <span class="activity__event" data-event></span>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
